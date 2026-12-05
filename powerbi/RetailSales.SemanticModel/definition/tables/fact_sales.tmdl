@@ -1,0 +1,152 @@
+table fact_sales
+
+	measure 'Total Revenue' = SUM ( fact_sales[revenue] )
+		formatString: €#,0
+
+	measure 'Total Cost' = SUM ( fact_sales[cost] )
+		formatString: €#,0
+
+	measure 'Total Profit' = [Total Revenue] - [Total Cost]
+		formatString: €#,0
+
+	measure 'Profit Margin %' = DIVIDE ( [Total Profit], [Total Revenue] )
+		formatString: 0.0%
+
+	measure 'Total Orders' = DISTINCTCOUNT ( fact_sales[order_id] )
+		formatString: #,0
+
+	measure 'Avg Order Value' = DIVIDE ( [Total Revenue], [Total Orders] )
+		formatString: €#,0.00
+
+	measure 'Units Sold' = SUM ( fact_sales[quantity] )
+		formatString: #,0
+
+	measure 'Active Customers' = DISTINCTCOUNT ( fact_sales[customer_id] )
+		formatString: #,0
+
+	measure 'Revenue per Customer' = DIVIDE ( [Total Revenue], [Active Customers] )
+		formatString: €#,0
+
+	measure 'Repeat Customer Rate' = ```
+			VAR CustomerOrders =
+			    ADDCOLUMNS (
+			        VALUES ( fact_sales[customer_id] ),
+			        "@Orders", CALCULATE ( DISTINCTCOUNT ( fact_sales[order_id] ) )
+			    )
+			VAR RepeatCustomers = COUNTROWS ( FILTER ( CustomerOrders, [@Orders] > 1 ) )
+			RETURN
+			    DIVIDE ( RepeatCustomers, COUNTROWS ( CustomerOrders ) )
+			```
+		formatString: 0.0%
+
+	measure 'Revenue PY' = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: €#,0
+
+	measure 'YoY Revenue Growth %' = ```
+			VAR LatestYear = MAX ( dim_date[year] )
+			VAR CurrentRevenue = CALCULATE ( [Total Revenue], dim_date[year] = LatestYear )
+			VAR PreviousRevenue = CALCULATE ( [Total Revenue], dim_date[year] = LatestYear - 1 )
+			RETURN
+			    DIVIDE ( CurrentRevenue - PreviousRevenue, PreviousRevenue )
+			```
+		formatString: +0.0%;-0.0%;0.0%
+
+	measure 'Revenue YTD' = TOTALYTD ( [Total Revenue], dim_date[date] )
+		formatString: €#,0
+
+	measure 'Revenue 3M Moving Avg' = ```
+			CALCULATE (
+			    [Total Revenue],
+			    DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH )
+			) / 3
+			```
+		formatString: €#,0
+
+	measure 'Category Revenue Share %' = ```
+			DIVIDE (
+			    [Total Revenue],
+			    CALCULATE ( [Total Revenue], ALL ( dim_product[category] ) )
+			)
+			```
+		formatString: 0.0%
+
+	measure 'Product Rank in Category' = ```
+			IF (
+			    HASONEVALUE ( dim_product[product_name] ),
+			    RANKX ( ALLEXCEPT ( dim_product, dim_product[category] ), [Total Revenue], , DESC, DENSE )
+			)
+			```
+		formatString: 0
+
+	column order_item_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column order_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column customer_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column store_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column product_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column quantity
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column unit_price
+		dataType: decimal
+		formatString: €#,0.00
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column discount
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: discount
+
+	column revenue
+		dataType: decimal
+		formatString: €#,0.00
+		summarizeBy: sum
+		sourceColumn: revenue
+
+	column cost
+		dataType: decimal
+		formatString: €#,0.00
+		summarizeBy: sum
+		sourceColumn: cost
+
+	partition fact_sales = m
+		mode: import
+		source = ```
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_sales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"order_item_id", Int64.Type}, {"order_id", Int64.Type}, {"order_date", type date}, {"customer_id", Int64.Type}, {"store_id", Int64.Type}, {"product_id", Int64.Type}, {"quantity", Int64.Type}, {"unit_price", Currency.Type}, {"discount", type number}, {"revenue", Currency.Type}, {"cost", Currency.Type}}, "en-US")
+				in
+				    Typed
+				```
+

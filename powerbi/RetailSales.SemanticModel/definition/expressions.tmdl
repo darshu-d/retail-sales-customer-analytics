@@ -1,0 +1,3 @@
+expression DataFolder = "C:\Users\shiva\projects\retail-sales-customer-analytics\powerbi\model\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+	annotation PBI_ResultType = Text

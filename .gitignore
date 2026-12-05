@@ -5,3 +5,8 @@ __pycache__/
 .streamlit/secrets.toml
 *.pbix.bak
 .ipynb_checkpoints/
+
+# Power BI local caches
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+..venv/

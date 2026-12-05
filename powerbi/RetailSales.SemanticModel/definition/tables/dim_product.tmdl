@@ -1,0 +1,40 @@
+table dim_product
+
+	column product_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column list_price
+		dataType: decimal
+		formatString: €#,0.00
+		summarizeBy: none
+		sourceColumn: list_price
+
+	column unit_cost
+		dataType: decimal
+		formatString: €#,0.00
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+	partition dim_product = m
+		mode: import
+		source = ```
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"product_id", Int64.Type}, {"product_name", type text}, {"category", type text}, {"list_price", Currency.Type}, {"unit_cost", Currency.Type}}, "en-US")
+				in
+				    Typed
+				```
+
