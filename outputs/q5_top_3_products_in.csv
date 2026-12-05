@@ -1,0 +1,19 @@
+category,rank_in_category,product_name,revenue,units
+Beauty,1,Moisturiser Pro,88464.90,926
+Beauty,2,Moisturiser Plus,74706.25,1038
+Beauty,3,Perfume Plus,72077.49,1121
+Books & Stationery,1,Pen Set Pro,53570.97,985
+Books & Stationery,2,Art Kit Pro,51331.73,1041
+Books & Stationery,3,Pen Set Plus,45386.46,1106
+Clothing,1,T-Shirt Pro,132783.76,1271
+Clothing,2,Sneakers Plus,104903.22,1342
+Clothing,3,Sneakers Pro,99044.66,944
+Electronics,1,Charger Pro,336892.46,509
+Electronics,2,Speaker Plus,330183.43,600
+Electronics,3,Tablet Basic,316627.21,671
+Home & Kitchen,1,Toaster Pro,211074.06,986
+Home & Kitchen,2,Coffee Maker Pro,193824.62,909
+Home & Kitchen,3,Toaster Plus,121407.95,756
+Sports & Outdoors,1,Bike Helmet Pro,141183.82,780
+Sports & Outdoors,2,Bike Helmet Plus,114230.48,845
+Sports & Outdoors,3,Bike Helmet Basic,112505.92,1114

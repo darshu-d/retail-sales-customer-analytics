@@ -1,0 +1,7 @@
+segment,customers,customer_share_pct,avg_recency_days,avg_orders,avg_revenue,total_revenue,revenue_share_pct
+Champions,708,24.50,21.3,20.04,9473.02,6706896.40,72.29
+Loyal,327,11.31,87.1,6.38,2717.99,888782.41,9.58
+At Risk,365,12.63,315.0,3.50,1834.04,669425.98,7.22
+Needs Attention,509,17.61,81.4,2.37,1038.43,528562.23,5.70
+Hibernating,791,27.37,414.6,1.24,495.84,392212.06,4.23
+New / Promising,190,6.57,30.1,1.39,481.40,91466.13,0.99

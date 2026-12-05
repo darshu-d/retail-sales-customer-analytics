@@ -1,0 +1,109 @@
+product_id,product_name,category,unit_price,unit_cost
+1,Headphones Basic,Electronics,210.57,153.3
+2,Headphones Plus,Electronics,284.27,182.83
+3,Headphones Pro,Electronics,379.02,264.11
+4,Smartwatch Basic,Electronics,243.97,126.42
+5,Smartwatch Plus,Electronics,329.36,203.01
+6,Smartwatch Pro,Electronics,439.15,206.03
+7,Speaker Basic,Electronics,420.71,269.04
+8,Speaker Plus,Electronics,567.96,384.75
+9,Speaker Pro,Electronics,757.28,421.32
+10,Tablet Basic,Electronics,486.52,349.29
+11,Tablet Plus,Electronics,656.8,448.93
+12,Tablet Pro,Electronics,875.74,445.22
+13,Camera Basic,Electronics,254.69,117.96
+14,Camera Plus,Electronics,343.83,170.64
+15,Camera Pro,Electronics,458.44,300.24
+16,Charger Basic,Electronics,382.59,283.21
+17,Charger Plus,Electronics,516.5,282.91
+18,Charger Pro,Electronics,688.66,386.43
+19,Blender Basic,Home & Kitchen,88.87,45.04
+20,Blender Plus,Home & Kitchen,119.97,58.66
+21,Blender Pro,Home & Kitchen,159.96,94.81
+22,Cookware Set Basic,Home & Kitchen,53.28,34.68
+23,Cookware Set Plus,Home & Kitchen,71.93,41.8
+24,Cookware Set Pro,Home & Kitchen,95.9,67.11
+25,Coffee Maker Basic,Home & Kitchen,122.71,66.72
+26,Coffee Maker Plus,Home & Kitchen,165.65,115.9
+27,Coffee Maker Pro,Home & Kitchen,220.87,152.72
+28,Air Fryer Basic,Home & Kitchen,76.83,41.22
+29,Air Fryer Plus,Home & Kitchen,103.72,67.91
+30,Air Fryer Pro,Home & Kitchen,138.29,68.03
+31,Knife Set Basic,Home & Kitchen,49.32,22.3
+32,Knife Set Plus,Home & Kitchen,66.58,45.68
+33,Knife Set Pro,Home & Kitchen,88.78,57.66
+34,Toaster Basic,Home & Kitchen,123.42,84.45
+35,Toaster Plus,Home & Kitchen,166.62,97.92
+36,Toaster Pro,Home & Kitchen,222.16,137.88
+37,Jacket Basic,Clothing,22.58,10.94
+38,Jacket Plus,Clothing,30.49,19.83
+39,Jacket Pro,Clothing,40.65,24.04
+40,Jeans Basic,Clothing,60.87,41.36
+41,Jeans Plus,Clothing,82.18,52.63
+42,Jeans Pro,Clothing,109.57,67.5
+43,Sneakers Basic,Clothing,60.33,32.65
+44,Sneakers Plus,Clothing,81.44,37.4
+45,Sneakers Pro,Clothing,108.59,63.09
+46,Hoodie Basic,Clothing,29.31,16.78
+47,Hoodie Plus,Clothing,39.57,27.94
+48,Hoodie Pro,Clothing,52.76,27.44
+49,Dress Basic,Clothing,15.25,8.15
+50,Dress Plus,Clothing,20.58,11.07
+51,Dress Pro,Clothing,27.45,17.8
+52,T-Shirt Basic,Clothing,60.13,41.2
+53,T-Shirt Plus,Clothing,81.18,52.71
+54,T-Shirt Pro,Clothing,108.24,61.9
+55,Moisturiser Basic,Beauty,55.2,27.61
+56,Moisturiser Plus,Beauty,74.52,34.04
+57,Moisturiser Pro,Beauty,99.36,47.4
+58,Perfume Basic,Beauty,49.55,29.16
+59,Perfume Plus,Beauty,66.89,33.34
+60,Perfume Pro,Beauty,89.18,53.54
+61,Hair Dryer Basic,Beauty,14.39,9.48
+62,Hair Dryer Plus,Beauty,19.43,11.34
+63,Hair Dryer Pro,Beauty,25.91,14.62
+64,Lipstick Basic,Beauty,23.59,15.08
+65,Lipstick Plus,Beauty,31.85,17.79
+66,Lipstick Pro,Beauty,42.47,20.23
+67,Serum Basic,Beauty,12.28,9.07
+68,Serum Plus,Beauty,16.57,11.97
+69,Serum Pro,Beauty,22.1,14.58
+70,Shampoo Basic,Beauty,21.4,15.85
+71,Shampoo Plus,Beauty,28.88,19.74
+72,Shampoo Pro,Beauty,38.51,25.61
+73,Yoga Mat Basic,Sports & Outdoors,108.12,57.48
+74,Yoga Mat Plus,Sports & Outdoors,145.96,69.9
+75,Yoga Mat Pro,Sports & Outdoors,194.61,140.27
+76,Dumbbells Basic,Sports & Outdoors,109.45,55.9
+77,Dumbbells Plus,Sports & Outdoors,147.75,80.05
+78,Dumbbells Pro,Sports & Outdoors,197.0,122.88
+79,Tent Basic,Sports & Outdoors,51.63,36.5
+80,Tent Plus,Sports & Outdoors,69.7,47.23
+81,Tent Pro,Sports & Outdoors,92.94,61.88
+82,Bike Helmet Basic,Sports & Outdoors,104.54,66.72
+83,Bike Helmet Plus,Sports & Outdoors,141.13,88.24
+84,Bike Helmet Pro,Sports & Outdoors,188.17,121.36
+85,Running Shorts Basic,Sports & Outdoors,32.5,18.68
+86,Running Shorts Plus,Sports & Outdoors,43.87,20.29
+87,Running Shorts Pro,Sports & Outdoors,58.5,34.99
+88,Backpack Basic,Sports & Outdoors,83.35,41.12
+89,Backpack Plus,Sports & Outdoors,112.53,54.13
+90,Backpack Pro,Sports & Outdoors,150.04,93.97
+91,Notebook Basic,Books & Stationery,9.83,7.15
+92,Notebook Plus,Books & Stationery,13.28,8.29
+93,Notebook Pro,Books & Stationery,17.7,9.81
+94,Novel Basic,Books & Stationery,21.74,9.93
+95,Novel Plus,Books & Stationery,29.35,21.65
+96,Novel Pro,Books & Stationery,39.14,23.28
+97,Planner Basic,Books & Stationery,27.18,12.91
+98,Planner Plus,Books & Stationery,36.69,21.87
+99,Planner Pro,Books & Stationery,48.92,29.22
+100,Pen Set Basic,Books & Stationery,31.57,19.62
+101,Pen Set Plus,Books & Stationery,42.62,25.23
+102,Pen Set Pro,Books & Stationery,56.83,30.13
+103,Cookbook Basic,Books & Stationery,14.39,8.72
+104,Cookbook Plus,Books & Stationery,19.43,11.3
+105,Cookbook Pro,Books & Stationery,25.91,11.83
+106,Art Kit Basic,Books & Stationery,28.41,20.42
+107,Art Kit Plus,Books & Stationery,38.36,18.88
+108,Art Kit Pro,Books & Stationery,51.14,31.51

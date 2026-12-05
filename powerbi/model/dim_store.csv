@@ -1,0 +1,21 @@
+store_id,store_name,city,region_name,channel,opened_date
+1,Dublin Store,Dublin,North,In-store,2015-09-16
+2,Drogheda Store,Drogheda,North,In-store,2021-02-22
+3,Dundalk Store,Dundalk,North,In-store,2020-03-13
+4,Navan Web,Navan,North,Online,2018-06-26
+5,Cork Store,Cork,South,In-store,2018-06-09
+6,Kinsale Store,Kinsale,South,In-store,2021-10-25
+7,Mallow Store,Mallow,South,In-store,2015-09-07
+8,Cobh Web,Cobh,South,Online,2020-07-15
+9,Wicklow Store,Wicklow,East,In-store,2016-08-07
+10,Bray Store,Bray,East,In-store,2015-10-01
+11,Arklow Store,Arklow,East,In-store,2019-03-07
+12,Wexford Web,Wexford,East,Online,2022-09-30
+13,Galway Store,Galway,West,In-store,2020-11-03
+14,Sligo Store,Sligo,West,In-store,2021-01-16
+15,Westport Store,Westport,West,In-store,2020-09-11
+16,Ennis Web,Ennis,West,Online,2021-03-29
+17,Athlone Store,Athlone,Central,In-store,2019-01-28
+18,Mullingar Store,Mullingar,Central,In-store,2016-01-07
+19,Tullamore Store,Tullamore,Central,In-store,2021-09-01
+20,Portlaoise Web,Portlaoise,Central,Online,2018-07-30
