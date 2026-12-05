@@ -1,54 +1,64 @@
 table dim_customer
+	lineageTag: eb2c7118-023d-4c8e-95e0-016ece6c58d1
 
 	column customer_id
 		dataType: int64
+		lineageTag: 4dcddf26-22dc-4c58-9651-3e4d008b76f1
 		summarizeBy: none
 		sourceColumn: customer_id
 
 	column first_name
 		dataType: string
+		lineageTag: 4d0f8903-29ef-4f20-b882-4c442db75caf
 		summarizeBy: none
 		sourceColumn: first_name
 
 	column last_name
 		dataType: string
+		lineageTag: d6d3a219-9862-4869-9bc7-655db841708c
 		summarizeBy: none
 		sourceColumn: last_name
 
 	column gender
 		dataType: string
+		lineageTag: 9d6a3fb1-f223-4c01-8810-047e937c8293
 		summarizeBy: none
 		sourceColumn: gender
 
 	column age
 		dataType: int64
+		lineageTag: bc342412-82d1-41a3-83cf-c77a4006e84c
 		summarizeBy: none
 		sourceColumn: age
 
 	column signup_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 23518669-eb85-4e52-a7d6-c5517421f966
 		summarizeBy: none
 		sourceColumn: signup_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column home_region
 		dataType: string
+		lineageTag: 7513f5ee-e184-4a75-bdea-6f7d99546eac
 		summarizeBy: none
 		sourceColumn: home_region
 
 	column age_band
 		dataType: string
+		lineageTag: 647c95b7-70e9-44a9-9c72-ba32d64e85d4
 		summarizeBy: none
 		sourceColumn: age_band
 
 	partition dim_customer = m
 		mode: import
-		source = ```
+		source =
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "dim_customer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_id", Int64.Type}, {"first_name", type text}, {"last_name", type text}, {"gender", type text}, {"age", Int64.Type}, {"signup_date", type date}, {"home_region", type text}, {"age_band", type text}}, "en-US")
 				in
 				    Typed
-				```
 

@@ -1,33 +1,43 @@
 table fact_sales
+	lineageTag: b6d655c8-ea5e-4775-84f5-050b4d6a0e69
 
 	measure 'Total Revenue' = SUM ( fact_sales[revenue] )
 		formatString: €#,0
+		lineageTag: ca13e693-e5f8-44e8-bc5e-501febcb2380
 
 	measure 'Total Cost' = SUM ( fact_sales[cost] )
 		formatString: €#,0
+		lineageTag: 5eb69960-3ffb-41df-ab2d-e24f86bdc31a
 
 	measure 'Total Profit' = [Total Revenue] - [Total Cost]
 		formatString: €#,0
+		lineageTag: 7e309cd7-dfc8-4866-b56b-a62232c17ead
 
 	measure 'Profit Margin %' = DIVIDE ( [Total Profit], [Total Revenue] )
 		formatString: 0.0%
+		lineageTag: b7b3909e-fc38-4660-94ba-16c418010643
 
 	measure 'Total Orders' = DISTINCTCOUNT ( fact_sales[order_id] )
 		formatString: #,0
+		lineageTag: 4abedad6-e22f-46a8-85b9-eb76e9dc7320
 
 	measure 'Avg Order Value' = DIVIDE ( [Total Revenue], [Total Orders] )
 		formatString: €#,0.00
+		lineageTag: cb24e260-bc36-41f2-a7fc-c7cc00ef3ae8
 
 	measure 'Units Sold' = SUM ( fact_sales[quantity] )
 		formatString: #,0
+		lineageTag: 3b5dab42-f7ce-4ff3-8ee7-c5d4c49af996
 
 	measure 'Active Customers' = DISTINCTCOUNT ( fact_sales[customer_id] )
 		formatString: #,0
+		lineageTag: c4e03e93-b8f6-4779-9b71-6143f2fe6a0d
 
 	measure 'Revenue per Customer' = DIVIDE ( [Total Revenue], [Active Customers] )
 		formatString: €#,0
+		lineageTag: 39738e89-d734-42ac-9d57-da858ebbac25
 
-	measure 'Repeat Customer Rate' = ```
+	measure 'Repeat Customer Rate' =
 			VAR CustomerOrders =
 			    ADDCOLUMNS (
 			        VALUES ( fact_sales[customer_id] ),
@@ -36,117 +46,131 @@ table fact_sales
 			VAR RepeatCustomers = COUNTROWS ( FILTER ( CustomerOrders, [@Orders] > 1 ) )
 			RETURN
 			    DIVIDE ( RepeatCustomers, COUNTROWS ( CustomerOrders ) )
-			```
 		formatString: 0.0%
+		lineageTag: ddc6f539-a3ab-48b6-ba48-659cae4df7b4
 
 	measure 'Revenue PY' = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
 		formatString: €#,0
+		lineageTag: 92c686ae-af30-4773-afa3-3c0aaf0e70cd
 
-	measure 'YoY Revenue Growth %' = ```
+	measure 'YoY Revenue Growth %' =
 			VAR LatestYear = MAX ( dim_date[year] )
 			VAR CurrentRevenue = CALCULATE ( [Total Revenue], dim_date[year] = LatestYear )
 			VAR PreviousRevenue = CALCULATE ( [Total Revenue], dim_date[year] = LatestYear - 1 )
 			RETURN
 			    DIVIDE ( CurrentRevenue - PreviousRevenue, PreviousRevenue )
-			```
 		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 727e9942-c88a-4cec-b95b-d8c12388469e
 
 	measure 'Revenue YTD' = TOTALYTD ( [Total Revenue], dim_date[date] )
 		formatString: €#,0
+		lineageTag: 17e73392-ae99-4ef5-850a-501777375028
 
-	measure 'Revenue 3M Moving Avg' = ```
+	measure 'Revenue 3M Moving Avg' =
 			CALCULATE (
 			    [Total Revenue],
 			    DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH )
 			) / 3
-			```
 		formatString: €#,0
+		lineageTag: 1b685a1b-37fa-4b11-82fc-99ab67d3e2c3
 
-	measure 'Category Revenue Share %' = ```
+	measure 'Category Revenue Share %' =
 			DIVIDE (
 			    [Total Revenue],
 			    CALCULATE ( [Total Revenue], ALL ( dim_product[category] ) )
 			)
-			```
 		formatString: 0.0%
+		lineageTag: cec47e68-e083-406d-8cd1-b133ab1dfec9
 
-	measure 'Product Rank in Category' = ```
+	measure 'Product Rank in Category' =
 			IF (
 			    HASONEVALUE ( dim_product[product_name] ),
 			    RANKX ( ALLEXCEPT ( dim_product, dim_product[category] ), [Total Revenue], , DESC, DENSE )
 			)
-			```
 		formatString: 0
+		lineageTag: 79ba3df3-ddf3-4c84-b2d2-7a35cd83b709
 
 	column order_item_id
 		dataType: int64
+		lineageTag: 32235134-ecfc-4973-a98e-360c7ead7964
 		summarizeBy: none
 		sourceColumn: order_item_id
 
 	column order_id
 		dataType: int64
+		lineageTag: 3df391ef-50a3-4935-8f46-62583b9b5e18
 		summarizeBy: none
 		sourceColumn: order_id
 
 	column order_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 9ec3a9bf-60c4-4807-ae0e-cfb80bac06f5
 		summarizeBy: none
 		sourceColumn: order_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column customer_id
 		dataType: int64
+		lineageTag: 6fdf0c72-4215-4cc8-b5da-b7e0ef56df3c
 		summarizeBy: none
 		sourceColumn: customer_id
 
 	column store_id
 		dataType: int64
+		lineageTag: 2080cdb8-e240-430b-81de-3d5921629ca1
 		summarizeBy: none
 		sourceColumn: store_id
 
 	column product_id
 		dataType: int64
+		lineageTag: 84ae56e5-0f03-4135-83d3-b1b0ed17805c
 		summarizeBy: none
 		sourceColumn: product_id
 
 	column quantity
 		dataType: int64
 		formatString: #,0
+		lineageTag: 915c8a84-6ea7-4af6-9133-584190983fe8
 		summarizeBy: sum
 		sourceColumn: quantity
 
 	column unit_price
 		dataType: decimal
 		formatString: €#,0.00
+		lineageTag: 324b878b-2e88-4db9-8cfe-ec8a63db6d16
 		summarizeBy: none
 		sourceColumn: unit_price
 
 	column discount
 		dataType: double
 		formatString: 0%
+		lineageTag: 51b7eceb-3ff3-452a-ac59-f06ee57fe9c3
 		summarizeBy: none
 		sourceColumn: discount
 
 	column revenue
 		dataType: decimal
 		formatString: €#,0.00
+		lineageTag: 34e39c53-176e-4528-9ca7-9820a6029ca2
 		summarizeBy: sum
 		sourceColumn: revenue
 
 	column cost
 		dataType: decimal
 		formatString: €#,0.00
+		lineageTag: 676cb010-17cb-41f7-ae49-918dfd516d1c
 		summarizeBy: sum
 		sourceColumn: cost
 
 	partition fact_sales = m
 		mode: import
-		source = ```
+		source =
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "fact_sales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"order_item_id", Int64.Type}, {"order_id", Int64.Type}, {"order_date", type date}, {"customer_id", Int64.Type}, {"store_id", Int64.Type}, {"product_id", Int64.Type}, {"quantity", Int64.Type}, {"unit_price", Currency.Type}, {"discount", type number}, {"revenue", Currency.Type}, {"cost", Currency.Type}}, "en-US")
 				in
 				    Typed
-				```
 

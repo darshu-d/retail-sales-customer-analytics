@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slicer_1",
   "position": {
     "x": 16,
     "y": 148,
     "z": 2000,
-    "width": 176,
     "height": 76,
+    "width": 176,
     "tabOrder": 2000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_store.region_name",
-              "nativeQueryRef": "region_name"
+              "nativeQueryRef": "region_name",
+              "active": true
             }
           ]
         }

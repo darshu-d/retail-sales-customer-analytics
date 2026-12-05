@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "age_band",
   "position": {
     "x": 208,
     "y": 472,
     "z": 7000,
-    "width": 420,
     "height": 240,
+    "width": 420,
     "tabOrder": 7000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_customer.age_band",
-              "nativeQueryRef": "age_band"
+              "nativeQueryRef": "age_band",
+              "active": true
             }
           ]
         },

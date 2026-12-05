@@ -1,3 +1,5 @@
 expression DataFolder = "C:\Users\shiva\Desktop\Portfolio Projects\retail-sales-customer-analytics\powerbi\model\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 91ad11af-0057-4819-aba7-ade700f87b8e
 
 	annotation PBI_ResultType = Text
+

@@ -11,6 +11,8 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
+annotation PBI_QueryOrder = ["fact_sales","dim_product","dim_store","dim_customer","dim_date","DataFolder"]
+
 ref table fact_sales
 ref table dim_product
 ref table dim_store
@@ -18,3 +20,4 @@ ref table dim_customer
 ref table dim_date
 
 ref cultureInfo en-US
+

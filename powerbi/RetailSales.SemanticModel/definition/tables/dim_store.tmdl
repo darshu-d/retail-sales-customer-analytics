@@ -1,44 +1,52 @@
 table dim_store
+	lineageTag: 720ec2f6-80a6-4f6a-8e29-b6a600db201b
 
 	column store_id
 		dataType: int64
+		lineageTag: fe72b6b1-c357-487e-bb97-e48dac675bcd
 		summarizeBy: none
 		sourceColumn: store_id
 
 	column store_name
 		dataType: string
+		lineageTag: 8776f8cc-a4cb-4fc0-b2f7-4f41b00d1974
 		summarizeBy: none
 		sourceColumn: store_name
 
 	column city
 		dataType: string
+		lineageTag: 18d59f6c-094a-420f-a202-eb201a990df2
 		summarizeBy: none
 		sourceColumn: city
 
 	column region_name
 		dataType: string
+		lineageTag: 8a1453c0-2265-45ef-a934-aa299fae653b
 		summarizeBy: none
 		sourceColumn: region_name
 
 	column channel
 		dataType: string
+		lineageTag: 633d1cc6-2507-4baf-a287-cb9f7002f48e
 		summarizeBy: none
 		sourceColumn: channel
 
 	column opened_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 305d7938-7452-4c70-91f4-07557e42c9a8
 		summarizeBy: none
 		sourceColumn: opened_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition dim_store = m
 		mode: import
-		source = ```
+		source =
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "dim_store.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"store_id", Int64.Type}, {"store_name", type text}, {"city", type text}, {"region_name", type text}, {"channel", type text}, {"opened_date", type date}}, "en-US")
 				in
 				    Typed
-				```
 

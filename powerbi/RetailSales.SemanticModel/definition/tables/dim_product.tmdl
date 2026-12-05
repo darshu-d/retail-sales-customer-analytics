@@ -1,40 +1,45 @@
 table dim_product
+	lineageTag: 369fad30-a50a-4903-8f06-e5bc9372e96d
 
 	column product_id
 		dataType: int64
+		lineageTag: 94932d29-e0ef-4e69-b2b1-51fa99ccc2e2
 		summarizeBy: none
 		sourceColumn: product_id
 
 	column product_name
 		dataType: string
+		lineageTag: 8f851d73-33a4-4a58-9dd1-78102efd63ab
 		summarizeBy: none
 		sourceColumn: product_name
 
 	column category
 		dataType: string
+		lineageTag: 28931604-743e-4536-8e40-e7e0f8899e36
 		summarizeBy: none
 		sourceColumn: category
 
 	column list_price
 		dataType: decimal
 		formatString: €#,0.00
+		lineageTag: fbc5f40a-5ab7-47db-94b7-3c1b5bad2ef6
 		summarizeBy: none
 		sourceColumn: list_price
 
 	column unit_cost
 		dataType: decimal
 		formatString: €#,0.00
+		lineageTag: cb6f2ebd-0b4d-487f-994f-133b2c6d8fd8
 		summarizeBy: none
 		sourceColumn: unit_cost
 
 	partition dim_product = m
 		mode: import
-		source = ```
+		source =
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "dim_product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"product_id", Int64.Type}, {"product_name", type text}, {"category", type text}, {"list_price", Currency.Type}, {"unit_cost", Currency.Type}}, "en-US")
 				in
 				    Typed
-				```
 

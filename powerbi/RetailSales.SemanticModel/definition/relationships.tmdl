@@ -13,3 +13,4 @@ relationship 58dec939-f153-53e3-b8a0-c8edf56476e8
 relationship a8bcb7dd-1135-57bd-96dd-5d3c4633cddf
 	fromColumn: fact_sales.customer_id
 	toColumn: dim_customer.customer_id
+
